@@ -34,4 +34,13 @@ public class GlobalExceptionHandler {
 		errors.put("error","Emai is already existed");
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
 	}
+	
+	 
+	@ExceptionHandler(RuntimeException.class)
+	public ResponseEntity<Map<String, String>> handleRuntimeException(RuntimeException e)
+	{
+		Map<String,String> errors=new HashMap<>();
+		errors.put("Error",e.getMessage());
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
+	}
 }

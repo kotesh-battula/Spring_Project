@@ -59,7 +59,7 @@ public class UserService {
 		{
 			throw new RuntimeException("Password not matched");
 		}
-		User u=userRepo.findByEmail(request.getEmail()).orElseThrow();
+		User u=userRepo.findByEmail(request.getEmail()).orElseThrow(()->new RuntimeException("Email doesn't exist"));
 		u.setPassword(request.getPassword());
 		userRepo.save(u);
 		return "Password changed succesfully";
